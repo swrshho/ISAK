@@ -4,15 +4,45 @@
 @source "../components/layout/";
 @source "../lib";
 
+
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  ---primary: #221d22;
+  color-scheme: light;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+  }
+}
+
+/* ========================================
+   Theme variables
+   light-dark(lightValue, darkValue)
+   ======================================== */
+
+
+:root {
+  color-scheme: light;
+  --body-background: light-dark(#fff4d8, #171717);
+  --foreground: light-dark(#171717, #ffffff);
+  --background: light-dark(#ffffff, #171717);
+  --foreground: light-dark(#171717, #ffffff);
+  --primary: #221d22;
   --secondary: #16b0ad;
-  --accent: #f4b544;
+  --secondary-light: rgba(68, 172, 170, 0.303);
+  --secondary-lighter: rgba(68, 172, 170, 0.103);
+  --accent: #f4b544; 
   --secondary-dark: #0d7c7a;
   --secondary-darker: #1C6867;
-  --secondary-light: #ddf7f6;
   --accent-light: #fff4d8;
   --success: #2e9b62;
   --warning: #e9a11b;
@@ -21,6 +51,7 @@
   --academic-navy: #24324a;
   --border-white: #eaeaea;
 }
+
 
 @theme inline {
   --color-background: var(--background);
@@ -31,6 +62,7 @@
   --color-secondary-dark: var(--secondary-dark);
   --color-secondary-darker: var(--secondary-darker);
   --color-secondary-light: var(--secondary-light);
+  --color-secondary-lighter: var(--secondary-lighter);
   --color-accent-light: var(--accent-light);
   --color-success: var(--success);
   --color-warning: var(--warning);
@@ -40,14 +72,8 @@
   --color-border-white: var(--border-white);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #F9F2DF;
-    --foreground: #171717;
-  }
-}
-
 body {
-  background: var(--accent-light);
+  background-color: var(--background);
+  background: var(--body-background);
   color: var(--foreground);
 }

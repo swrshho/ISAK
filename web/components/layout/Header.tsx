@@ -22,7 +22,7 @@ const Header = () => {
     <>
       <header
         dir="rtl"
-        className="sticky w-full top-0 z-30 flex min-h-16 border-b border-gray-200 bg-white px-4 text-gray-900"
+        className="sticky w-full top-0 z-30 flex min-h-16 border-b border-gray-200 bg-background px-4 text-foreground"
       >
         <div className="relative flex items-center gap-6 w-full max-w-7xl mx-auto">
           <TitleLogo />
